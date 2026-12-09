@@ -1,143 +1,149 @@
-Company Brain – Windows Desktop Client
+# Company Brain – Desktop Client
 
-Overview
+## Overview
 
-The Company Brain desktop client is a Windows application developed for Ember Island IT Services using Electron.
+The Company Brain desktop client is a Windows application developed using Electron for the Ember Island IT Services group project.
 
-It provides a dedicated desktop interface to the existing Company Brain web application hosted on the team's server infrastructure.
+The application provides desktop access to the existing Company Brain web interface hosted on the team's Proxmox server infrastructure. It reuses the existing frontend, backend API and central database without requiring a separate backend or local database.
 
-Features
+## Features
 
-Search customers by organisation name or customer ID.
+- Search customers by organisation name or customer ID.
+- Search laptops by device ID.
+- View customer information, laptops and support tickets.
+- Open support agreements in PDF format.
+- Search and display Markdown support guides.
+- Handle server connection failures with a retry option.
+- Launch directly from the Windows desktop or Start menu.
+- Custom application icon and Windows installer.
 
-Search laptops by device ID.
+## Technologies Used
 
-View customer records, associated laptops and support tickets.
+| Technology | Purpose |
+|---|---|
+| Electron | Windows desktop application |
+| Node.js | Application runtime and development |
+| JavaScript | Application logic |
+| HTML and CSS | Connection error interface |
+| Electron Builder | Application packaging |
+| NSIS | Windows installer |
 
-View support agreements in PDF format.
+## Architecture
 
-Search and display Markdown support guides.
+The desktop client connects to the existing hosted frontend.
 
-Display connection errors with a retry option.
+```text
+Windows Desktop Client (Electron)
+              |
+        Hosted Frontend
+              |
+          Backend API
+              |
+       Central Database
+```
 
-Install and launch the application using a Windows desktop shortcut.
+Changes to the hosted frontend are automatically available in the desktop application, provided they remain compatible with the client.
 
-Technologies
+## Requirements
 
-Electron
+- Windows 10 or Windows 11
+- Node.js and npm for development and building
+- Network access to the Company Brain server
+- VPN connection if required
 
-Node.js
+## Configuration
 
-JavaScript
+The server address is stored in `config.json`.
 
-HTML and CSS
+Update the `serverUrl` value to match the deployed Company Brain server before running or building the application.
 
-Electron Builder
+## Running the Application
 
-NSIS Windows installer
+Open a terminal in the repository and navigate to the desktop directory:
 
-Architecture
-
-The desktop client reuses the existing hosted frontend and communicates indirectly with the backend API and central database.
-
-No separate database or backend service is required for the desktop application.
-
-Updates to the hosted frontend become available to the desktop client without rebuilding the installer, provided they remain compatible with the client.
-
-Requirements
-
-Windows
-
-Node.js and npm for development and building
-
-Network access to the Company Brain server
-
-Configuration
-
-The server address is defined in config.json.
-
-Update the serverUrl property to match the deployed Company Brain server before running or building the application.
-Configuration
-
-The server address is defined in config.json.
-
-Update the serverUrl property to match the deployed Company Brain server before running or building the application.
-
-Development
-
-From the repository root, navigate to the desktop directory:
-
+```powershell
 cd desktop
+```
 
-Install dependencies:
+Install the required dependencies:
 
+```powershell
 npm.cmd ci
+```
 
 Start the application:
 
+```powershell
 npm.cmd start
+```
 
-Build the Windows Installer
+## Building the Windows Installer
 
-Run:
+To generate the Windows installer, run:
 
+```powershell
 npm.cmd run dist
+```
 
-The generated installer is located in the release directory.
+The installer will be generated in the `release/` directory.
 
-Run the installer and follow the installation wizard. Once installed, Company Brain can be launched directly from the Windows desktop or Start menu without requiring Node.js, VS Code or PowerShell.
+Run the generated `.exe` file and follow the installation instructions.
 
-The installer is currently unsigned, so Windows may display a security warning.
-Configuration
-
-The server address is defined in config.json.
-
-Update the serverUrl property to match the deployed Company Brain server before running or building the application.
-
-Development
-
-From the repository root, navigate to the desktop directory:
-
-cd desktop
-
-Install dependencies:
-
-npm.cmd ci
-
-Start the application:
-
-npm.cmd start
-
-Build the Windows Installer
-
-Run:
-
-npm.cmd run dist
-
-The generated installer is located in the release directory.
-
-Run the installer and follow the installation wizard. Once installed, Company Brain can be launched directly from the Windows desktop or Start menu without requiring Node.js, VS Code or PowerShell.
+Once installed, the application can be launched directly from the desktop or Start menu without requiring Node.js, VS Code or PowerShell.
 
 The installer is currently unsigned, so Windows may display a security warning.
 
-Security
+## Project Structure
 
-The desktop application implements the following security measures:
+```text
+desktop/
+├── assets/
+│   └── icon.ico
+├── main.cjs
+├── preload.cjs
+├── config.json
+├── offline.html
+├── package.json
+├── package-lock.json
+├── electron-builder.yml
+├── .gitignore
+└── README.md
+```
 
-Disabled Node.js integration in renderer windows.
+## Security
 
-Enabled context isolation.
+The desktop client implements basic Electron security measures:
 
-Enabled renderer sandboxing.
+- Disabled Node.js integration in renderer windows.
+- Enabled context isolation and sandboxing.
+- Restricted navigation to the configured server origin.
+- Redirect and child window navigation protection.
+- Restricted browser permissions.
+- Validated IPC communication for connection retries.
+- External HTTPS links opened in the default browser.
 
-Trusted-origin navigation restrictions.
+These measures provide basic application hardening rather than a complete security audit.
 
-Redirect and child window navigation protection.
+## Testing
 
-Restricted browser permissions.
+The following functionality has been successfully tested:
 
-Validated IPC requests for connection retries.
+- Application startup.
+- Customer search.
+- Laptop search using device ID LT-1042.
+- PDF support agreement viewing.
+- Markdown support guide viewing.
+- Connection error handling and retry functionality.
+- Windows installer generation and installation.
+- Launching from the Windows desktop shortcut.
+- Building and running from the shared project repository.
 
-External HTTPS links opened in the default browser.
+## Limitations
 
-These measures provide basic desktop application hardening and do not replace a complete security audit.
+The application requires a network connection to the hosted Company Brain server. Offline access to customer records, support agreements and support guides is not supported.
+
+## Version
+
+1.0.0
+
+Developed as part of the Company Brain group project for Ember Island IT Services.
