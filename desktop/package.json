@@ -1,0 +1,19 @@
+{
+  "name": "company-brain",
+  "version": "1.0.0",
+  "description": "Internal IT support application for Ember Island IT Services",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "keywords": [],
+  "author": "Ember Island IT Services",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
